@@ -61,24 +61,7 @@
             </div>
         </div>
     </div>
-    <footer class="page-footer">
-        <section class="music-player" aria-label="Instrumental music player">
-            <button class="music-control" id="previous-track" type="button" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h2v14H5zM20 5 9 12l11 7z"></path></svg></button>
-            <button class="music-control music-play" id="toggle-playback" type="button" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"></path></svg></button>
-            <button class="music-control" id="next-track" type="button" aria-label="Next track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 5h2v14h-2zM4 5l11 7-11 7z"></path></svg></button>
-            <div class="music-track-details">
-                <label for="instrumental-select">Now playing</label>
-                <select id="instrumental-select" aria-label="Select an instrumental"></select>
-            </div>
-            <span class="music-time" id="elapsed-time">0:00</span>
-            <input class="music-progress" id="music-progress" type="range" min="0" max="100" value="0" aria-label="Track progress">
-            <span class="music-time" id="duration-time">0:00</span>
-            <span class="music-status" id="music-status" role="status" aria-live="polite"></span>
-            <audio id="instrumental-audio" preload="none"></audio>
-        </section>
-    </footer>
     <script src="assets/js/script.js"></script>
-    <script src="assets/js/music-player.js"></script>
     <script src="assets/js/navigation.js"></script>
     <canvas id="rain-canvas" aria-hidden="true"></canvas>
     <script src="assets/js/rain-effect.js"></script>
