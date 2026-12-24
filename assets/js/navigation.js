@@ -36,6 +36,7 @@ const navigateToPage = async (url, addHistoryEntry = true) => {
 
         window.scrollTo(0, 0);
         window.loadSiteContent();
+        window.loadSecurityResearchPost();
     } catch (error) {
         console.error('In-page navigation failed:', error);
         window.location.assign(url.href);

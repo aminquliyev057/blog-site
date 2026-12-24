@@ -1,0 +1,22 @@
+{
+    "research": [
+        {
+            "slug": "CVE-2026-90977",
+            "title": "CVE-2026-90977 — Clean Login CAPTCHA Bypass",
+            "description": "Unauthenticated CAPTCHA bypass in Clean Login before 1.19.",
+            "markdown": "security-research/CVE-2026-90977.md"
+        },
+        {
+            "slug": "CVE-2026-97316",
+            "title": "CVE-2026-97316 — Broken Link Notifier SSRF",
+            "description": "Unauthenticated SSRF via redirect bypass in Broken Link Notifier.",
+            "markdown": "security-research/CVE-2026-97316.md"
+        },
+        {
+            "slug": "CVE-2026-97315",
+            "title": "CVE-2026-97315 — Responsive Blocks HTML Injection",
+            "description": "Unauthenticated HTML injection in Responsive Blocks form notification email.",
+            "markdown": "security-research/CVE-2026-97315.md"
+        }
+    ]
+}

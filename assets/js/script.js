@@ -434,4 +434,61 @@ window.loadSiteContent = async () => {
     }
 };
 
-document.addEventListener('DOMContentLoaded', window.loadSiteContent);
+window.loadSecurityResearchPost = async () => {
+    const article = document.querySelector('#research-post-content');
+    if (!article) {
+        return;
+    }
+
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    const heading = document.querySelector('#page-header');
+    const meta = document.querySelector('.post-article-meta');
+    const breadcrumbTitle = document.querySelector('#research-breadcrumb-title');
+
+    try {
+        const response = await fetch('security-research.json');
+        if (!response.ok) {
+            throw new Error(`Security research index request failed: ${response.status} ${response.statusText}`);
+        }
+        const data = await response.json();
+        const research = Array.isArray(data.research) ? data.research : [];
+        const writeUp = research.find(item => item.slug === slug);
+
+        if (!writeUp) {
+            heading.textContent = 'Write-up not found';
+            meta.textContent = '';
+            breadcrumbTitle.textContent = 'Write-up not found';
+            article.textContent = 'This security research write-up could not be found.';
+            renderPostToc(article);
+            return;
+        }
+
+        heading.textContent = writeUp.title;
+        breadcrumbTitle.textContent = writeUp.title;
+        document.title = `${writeUp.title} | Amin Guliyev`;
+        document.querySelector('meta[name="description"]')?.setAttribute('content', writeUp.description);
+        meta.textContent = 'Security Research';
+
+        const markdownResponse = await fetch(writeUp.markdown);
+        if (!markdownResponse.ok) {
+            throw new Error(`Markdown request failed: ${markdownResponse.status} ${markdownResponse.statusText}`);
+        }
+        const markdown = await markdownResponse.text();
+        article.replaceChildren(renderMarkdown(markdown, new URL(writeUp.markdown, window.location.href)));
+        renderPostToc(article);
+        window.updateBackToTopVisibility?.();
+    } catch (error) {
+        console.error('Could not load the security research write-up:', error);
+        heading.textContent = 'Write-up unavailable';
+        meta.textContent = '';
+        breadcrumbTitle.textContent = 'Write-up unavailable';
+        article.textContent = 'This security research write-up could not be loaded. Please try again later.';
+        article.classList.add('post-article-load-error');
+        renderPostToc(article);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    window.loadSiteContent();
+    window.loadSecurityResearchPost();
+});
